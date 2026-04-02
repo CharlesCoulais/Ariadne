@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body style="background-color: #333;">
+
+  <div>
+    <span id="6"></span>
+    <span id="7"></span>
+  </div>
+
+  <div>
+    <span id="8"></span>
+    <div>
+      <div>
+        <span id="9"></span>
+          <div>
+            <span id="10"></span>
+            <span id="42"></span>
+          </div>
+        <span id="4"></span>
+      </div>
+      <span id="3"></span>
+    </div>
+  </div>
+
+  <span id="2">
+    <span id="1"></span>
+  </span>
+
+
+  
+  <script type="module">
+    import Ariadne from './Ariadne.js';
+
+    window.addEventListener('DOMContentLoaded', e => {
+      const thread = new Ariadne.Thread(document.body, (node) => node?.nodeName === 'SPAN' ? node.id : null);
+
+      /*
+      // Iterate over markers
+      for (const { index, path, marker, depth } of thread) {
+        if (marker) {
+          console.log(path, index, depth, marker);
+        }
+      }
+      */
+
+      const threadNodes = thread.follow(document.body.cloneNode(true));
+      for (const { marker, node } of threadNodes) {
+        console.log(marker, node);
+      }
+    });
+  </script>
+</body>
+</html>
